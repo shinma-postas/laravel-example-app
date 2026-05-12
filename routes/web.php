@@ -16,4 +16,4 @@ Route::get('/article', fn (Request $request) => response()->json([
     'handle' => $request->query('handle', 'guest'),
     'page' => $request->query('page', 1),
     'q' => $request->query('q', ''),
-]));
+]))->name('article');
