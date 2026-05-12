@@ -4,7 +4,6 @@ use App\Http\Controllers\{HelloController, ProductsController, HealthCheckContro
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 
-Route::inertia('/', 'Welcome')->name('home');
 Route::get('/hello', [HelloController::class, 'index'])->name('hello');
 Route::get('/products', [ProductsController::class, 'index'])->name('products');
 Route::prefix('admin')->name('admin.')->group(function (): void {
