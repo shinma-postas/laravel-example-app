@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\{HelloController, ProductsController, HealthCheckController};
+use App\Http\Controllers\{HelloController, ProductsController, HealthCheckController, ArticleController};
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 
@@ -12,15 +12,8 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/posts', fn () => 'Admin Posts Page')->name('posts');
 });
 Route::get('/health', HealthCheckController::class)->name('health');
+Route::get('article', [ArticleController::class, 'index'])->name('index');
 Route::prefix('articles')->name('articles.')->group(function (): void {
-    Route::get('/', fn (Request $request) => response()->json([
-        'handle' => $request->query('handle', 'guest'),
-        'page' => $request->query('page', 1),
-        'q' => $request->query('q', ''),
-    ]));
-    Route::get("/{id}", fn ($id) => response()->json(['articleId' => $id,]))->name('show');
-    Route::get("/{category}/{id}", fn ($category, $id) => response()->json([
-        'category' => $category,
-        'id' => $id,
-    ]))->name('category.show');
+    Route::get("/{id}", [ArticleController::class, 'show'])->name('show');
+    Route::get("/{category}/{id}", [ArticleController::class, 'showByCategory'])->name('category.show');
 });
