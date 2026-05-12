@@ -17,3 +17,4 @@ Route::prefix('/articles')->name('articles.')->group(function (): void {
     Route::get("/{category}/{id}", [ArticleController::class, 'showByCategory'])
         ->whereAlpha('category')->name('category.show');
 })->whereNumber('id');
+Route::get('/weather', WeatherController::class)->name('weather');
