@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 Route::inertia('/', 'Welcome')->name('home');
 Route::get('/hello', [HelloController::class, 'index'])->name('hello');
 Route::get('/products', [ProductsController::class, 'index'])->name('products');
+Route::prefix('admin')->name('admin.')->group(function (): void {
+    Route::get('/users', fn () => route('admin.users'))->name('users');
+    Route::get('/posts', fn () => 'Admin Posts Page')->name('posts');
+});
 Route::get('/health', HealthCheckController::class)->name('health');
 Route::get('/article', fn (Request $request) => response()->json([
     'handle' => $request->query('handle', 'guest'),
