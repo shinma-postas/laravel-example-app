@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\{HelloController, ProductsController, HealthCheckController, ArticleController};
+use App\Http\Controllers\{HelloController, ProductsController, HealthCheckController, ArticleController, WeatherController};
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 
@@ -13,11 +13,7 @@ Route::prefix('/admin')->name('admin.')->group(function (): void {
 Route::get('/health', HealthCheckController::class)->name('health');
 Route::get('/article', [ArticleController::class, 'index'])->name('index');
 Route::prefix('/articles')->name('articles.')->group(function (): void {
-    Route::get("/{id}", [ArticleController::class, 'show'])
-        ->whereNumber('id')
-        ->name('show');
+    Route::get("/{id}", [ArticleController::class, 'show'])->name('show');
     Route::get("/{category}/{id}", [ArticleController::class, 'showByCategory'])
-        ->whereAlpha('category')
-        ->whereNumber('id')
-        ->name('category.show');
-});
+        ->whereAlpha('category')->name('category.show');
+})->whereNumber('id');
