@@ -2,8 +2,14 @@
 
 use App\Http\Controllers\{HelloController, ProductsController, HealthCheckController};
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 Route::inertia('/', 'Welcome')->name('home');
 Route::get('/hello', [HelloController::class, 'index'])->name('hello');
 Route::get('/products', [ProductsController::class, 'index'])->name('products');
 Route::get('/health', HealthCheckController::class)->name('health');
+Route::get('/article', fn (Request $request) => response()->json([
+    'handle' => $request->query('handle', 'guest'),
+    'page' => $request->query('page', 1),
+    'q' => $request->query('q', ''),
+]));
