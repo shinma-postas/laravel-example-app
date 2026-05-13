@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Services\Weather\WttrWeatherService;
+use App\Services\Weather\WeatherService;
 use Exception;
 
 class WeatherController extends Controller
 {
     public function __construct(
-        private WttrWeatherService $weatherService
+        private WeatherService $weatherService
     ) {
         $this->weatherService = $weatherService;
     }

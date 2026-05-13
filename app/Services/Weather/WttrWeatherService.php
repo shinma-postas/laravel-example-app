@@ -5,10 +5,12 @@ namespace App\Services\Weather;
 use Exception;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
+use Override;
 
-class WttrWeatherService
+class WttrWeatherService implements WeatherService
 {
-    public function getCurrentWeather(string $city): Weather
+    #[Override]
+    public function getCurrentWeather(string $city = 'Tokyo'): Weather
     {
         $apiResponse = Http::get("https://wttr.in/{$city}?format=j1&lang=ja");
 

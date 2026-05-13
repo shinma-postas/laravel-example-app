@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+// use App\Services\Weather\WeatherService;
+// use App\Services\Weather\WttrWeatherService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -15,7 +17,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // インターフェースで直接バインドしたためコメントアウト
+        // app()->bind(WeatherService::class, fn () => new WttrWeatherService());
     }
 
     /**
