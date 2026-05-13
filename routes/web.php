@@ -9,8 +9,8 @@ use App\Http\Controllers\{
 };
 use Illuminate\Support\Facades\Route;
 
-Route::get('/hello', [HelloController::class, 'index'])->name('hello');
-Route::get('/products', [ProductsController::class, 'index'])->name('products');
+Route::get('/', HelloController::class)->name('home');
+Route::get('/products', ProductsController::class)->name('products');
 Route::get('/health', HealthCheckController::class)->name('health');
 Route::get('/weather', WeatherController::class)->name('weather');
 

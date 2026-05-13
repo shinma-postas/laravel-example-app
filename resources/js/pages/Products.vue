@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+const { title, itemCount } = defineProps<{
+    title: string;
+    itemCount: number;
+}>();
 </script>
 
 <template>
-    <Head title="商品一覧ページ" />
-    <h1>商品一覧ページ</h1>
+    <Head :title="title" />
+    <h1>商品一覧</h1>
+    <p>商品数: {{ itemCount }}</p>
 </template>
