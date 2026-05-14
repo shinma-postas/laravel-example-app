@@ -36,13 +36,13 @@ class ArticleController extends Controller
 
     public function store(Request $request)
     {
-        return Inertia::render('Articles/Show', [
-            'article' => [
-                'title' => $request->input('title'),
-                'author' => $request->input('author'),
-                'content' => $request->input('content'),
-                'is_published' => $request->boolean('is_published'),
-            ]
+        $validated = $request->validate([
+            'title' => 'required|string|min:3|max:255',
+            'author' => 'required|string|max:25',
+            'content' => 'required|string|max:255',
+            'is_published' => 'nullable|boolean',
         ]);
+
+        return Inertia::render('Articles/Show', ['article' => $validated]);
     }
 }
