@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Inertia\Inertia;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreArticleRequest;
 
 class ArticleController extends Controller
 {
@@ -34,14 +35,9 @@ class ArticleController extends Controller
         return Inertia::render('Articles/Create');
     }
 
-    public function store(Request $request)
+    public function store(StoreArticleRequest $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|min:3|max:255',
-            'author' => 'required|string|max:25',
-            'content' => 'required|string|max:255',
-            'is_published' => 'nullable|boolean',
-        ]);
+        $validated = $request->validated();
 
         return Inertia::render('Articles/Show', ['article' => $validated]);
     }
