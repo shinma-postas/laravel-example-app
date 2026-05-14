@@ -1,12 +1,6 @@
 <script setup lang="ts">
+import type { Article } from '@/types/article';
 import { Head } from '@inertiajs/vue3';
-
-interface Article {
-    title: string;
-    author: string;
-    content: string;
-    is_published: boolean;
-}
 
 const { article } = defineProps<{ article: Article }>();
 </script>
